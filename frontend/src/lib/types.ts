@@ -64,3 +64,22 @@ export interface AdminDrink {
   active: boolean;
   createdAt: string;
 }
+
+export interface TopDrink {
+  rank: number;
+  drinkId: string;
+  name: string;
+  category: string;
+  active: boolean;
+  quantity: number;
+  revenue: string;
+  share: number;
+}
+
+export interface TopDrinksReport {
+  from: string;
+  to: string;
+  totalQuantity: number;
+  totalRevenue: string;
+  drinks: TopDrink[];
+}

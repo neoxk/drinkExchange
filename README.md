@@ -128,3 +128,4 @@ Odločitve so zapisane po predlogi [MADR](https://adr.github.io/madr/) ([predlog
 | [0007](docs/adr/0007-periodicno-osvezevanje-cenika.md) | Periodično osveževanje javnega cenika namesto sprotnih povezav | sprejeto |
 | [0008](docs/adr/0008-kratka-obdobja-in-zvezno-cenovno-pravilo.md) | 30-sekundna obdobja in zvezno cenovno pravilo s padajočim donosom | nadomeščeno z 0009 |
 | [0009](docs/adr/0009-takojsen-dvig-ob-prodaji-in-eksponentno-ohlajanje.md) | Takojšen dvig cene ob prodaji in eksponentno ohlajanje | sprejeto |
+| [0010](docs/adr/0010-statistika-prodaje-ob-branju.md) | Statistika prodaje se izračuna ob branju z agregacijo v SQL | sprejeto |

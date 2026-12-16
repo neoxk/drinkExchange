@@ -7,7 +7,8 @@ description: Razvoj nove uporabniške zgodbe po specifikacijskem toku (spec.md �
 
 Vsaka nova funkcionalnost gre skozi štiri faze. Po vsaki fazi se **ustavi in počakaj na potrditev
 uporabnika**, razen če je izrecno rekel, da nadaljuješ brez ustavljanja. Popravke uporabnika vnesi v
-dokument, preden greš naprej.
+dokument, preden greš naprej. Polje »Stanje« (`potrjeno`, `pregledano`) nastavi samo po dejanski potrditvi
+uporabnika; do takrat `osnutek` ali `v pregledu (pregled ob PR)`.
 
 ## 0. Priprava
 

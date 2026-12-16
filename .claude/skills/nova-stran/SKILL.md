@@ -33,7 +33,13 @@ Vzorci za posnemanje: `src/pages/OrdersAdminPage.tsx` (filtri + tabela), `src/pa
    `react-hooks` popravi takoj (manjkajoče odvisnosti v `useEffect`).
 7. **Ročno preverjanje** z MCP strežnikom **playwright**: zaženi backend (`npm run dev` v `backend/`) in
    frontend (`npm run dev` v `frontend/`), prijavi se kot ustrezna vloga, odpri stran, preveri glavne
-   sprejemne kriterije in zapiši rezultat v PR.
+   sprejemne kriterije in zapiši rezultat v `tasks.md` in PR (tabela korak → pričakovano → rezultat).
+   - Testni račun: `npm run create-manager -- --email … --name … --password …`; podatke (naročila)
+     ustvari prek API-ja, ne neposredno v bazi, da se izvede tudi poslovna logika (npr. dvig cen).
+   - `@playwright/mcp` 0.0.87: `browser_navigate` ne vrne posnetka strani – za reference elementov
+     pokliči `browser_snapshot`; orodja `browser_click`/`browser_type`/`browser_select_option` sprejmejo
+     referenco v parametru `target` (ne `ref`).
+   - Posnetek zaslona shrani v mapo specifikacije in ga poveži iz `tasks.md`.
 
 ## Pasti
 
