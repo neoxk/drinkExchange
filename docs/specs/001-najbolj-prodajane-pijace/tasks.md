@@ -4,7 +4,7 @@
 
 Vsaka naloga je en commit. Po nalogi: lint + testi paketa, nato `- [x]`.
 
-- [ ] **T1 – ADR-0010 izračun statistike prodaje ob branju**
+- [x] **T1 – ADR-0010 izračun statistike prodaje ob branju**
   - Datoteke: `docs/adr/0010-…md`, `README.md` (kazalo ADR)
   - Skill: `pisanje-adr`
   - Končano, ko: ADR ima vsaj dve možnosti in posledice, vrstica v kazalu.
