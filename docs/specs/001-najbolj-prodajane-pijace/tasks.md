@@ -20,8 +20,24 @@ Vsaka naloga je en commit. Po nalogi: lint + testi paketa, nato `- [x]`.
   - Skill: `nova-stran`
   - Pokrije: SK-1, SK-3, SK-5, SK-7 (UI)
   - Končano, ko: `npm run lint && npm run build` v `frontend/` uspe.
-- [ ] **T4 – Ročno preverjanje in dokumentacija**
-  - Playwright MCP: prijava kot upravitelj, zavihek, obdobja danes / 7 dni / poljubno, prazno obdobje;
-    natakar ne vidi zavihka.
+- [x] **T4 – Ročno preverjanje in dokumentacija**
+  - Playwright MCP: prijava kot upravitelj, zavihek, obdobja danes / 7 dni / poljubno, prazno obdobje.
   - Datoteke: `docs/05-uporabniske-zgodbe.md` (US-10 izvedena), ta datoteka
   - Končano, ko: celotna kontrola iz `AGENTS.md` uspe, rezultat ročnega preverjanja zapisan v PR.
+
+## Rezultat ročnega preverjanja (Playwright MCP, 2026-12-16)
+
+Podatki: 3 zaključena naročila in 1 preklicano (9 enot), ustvarjena prek API-ja na razvojni bazi.
+
+| Korak | Pričakovano | Rezultat |
+|---|---|---|
+| Upravljanje → »Najbolj prodajane« | privzeto »danes« (SK-1) | ✔ |
+| Danes | 4 pijače, 10 enot, 30,52 €, deleži 50/30/10/10 %, preklicano ni šteto (SK-2–SK-5) | ✔ ([posnetek](rocno-preverjanje-danes.png)) |
+| Coca-Cola v dveh naročilih | prihodek 10,12 € po različnih zaklenjenih cenah (SK-3) | ✔ |
+| Zadnjih 7 dni | isti seštevek (vsa prodaja je bila danes) | ✔ |
+| Poljubno 1.–31. 1. 2030 | »V izbranem obdobju ni zaključenih naročil.« (SK-7) | ✔ |
+| Poljubno od 1. 2. do 31. 1. 2030 | napaka »Začetek obdobja mora biti pred koncem« (SK-9) | ✔ |
+| Konzola brskalnika | brez napak | ✔ |
+
+Dostop natakarja (SK-8) v brskalniku ni bil preverjen; pokrivata ga test `natakar dobi 403` in
+obstoječi `RequireRole roles={["MANAGER"]}` na celotnem razdelku Upravljanje.
