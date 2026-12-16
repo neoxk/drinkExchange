@@ -32,6 +32,9 @@ npm run build                        # tsc --noEmit + vite build
 ```
 
 `backend/.env` ustvari uporabnik sam (`cp .env.example .env`); agent ga ne bere in ne ureja.
+Če so porti zasedeni: `PORT=3010 npm run dev` (backend) in `API_URL=http://localhost:3010 npm run dev -- --port 5180`
+(frontend). Strežnike v ozadju ustavi po PID (`pgrep -f` → `kill <pid>`), ne s `pkill -f`, ki ujame tudi lastno lupino.
+Delaj samo v tem repozitoriju; sosednji projekti na disku niso vzorec – vzorci so navedeni v skillih.
 
 ## Struktura
 
