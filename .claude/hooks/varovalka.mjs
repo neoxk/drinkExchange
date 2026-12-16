@@ -16,7 +16,7 @@ const DANGEROUS_COMMANDS = [
   [/\bgit\s+push\b.*(\s--force\b|\s-f\b|\s--force-with-lease\b|\s\+\S)/, "git push --force"],
   [/\bgit\s+reset\s+--hard\b/, "git reset --hard"],
   [/\bgit\s+clean\s+-[a-zA-Z]*f/, "git clean -f"],
-  [/\bgit\s+push\b.*\bmain\b/, "neposreden push na main (uporabi pull request)"],
+  [/\bgit\s+push\b.*\s(\S+:)?main\b/, "neposreden push na main (uporabi pull request)"],
   [/\bprisma\s+migrate\s+reset\b/, "prisma migrate reset (izbriše bazo)"],
   [/\bprisma\s+db\s+push\b/, "prisma db push (mimo migracij)"],
   [/\bdocker\s+compose\s+down\b.*\s-v\b/, "docker compose down -v (izbriše podatke baze)"],
@@ -31,8 +31,11 @@ function block(reason) {
 
 if (tool === "Bash") {
   const command = String(args.command ?? "");
+  // Vsak del verige (;, &&, ||, |, nova vrstica) preveri posebej, da se vzorec ne razteza čez
+  // več ukazov (npr. `git push; git log main..HEAD` ni push na main).
+  const segments = command.split(/;|&&|\|\||\n|\|(?!\s*(?:ba|z|fi)?sh\b)/).filter(Boolean);
   for (const [pattern, label] of DANGEROUS_COMMANDS) {
-    if (pattern.test(command)) block(`nevaren ukaz – ${label}`);
+    if (segments.some((s) => pattern.test(s))) block(`nevaren ukaz – ${label}`);
   }
   if (SECRET_FILE.test(command)) block("ukaz dostopa do datoteke s skrivnostmi (.env, zasebni ključ)");
 } else {
