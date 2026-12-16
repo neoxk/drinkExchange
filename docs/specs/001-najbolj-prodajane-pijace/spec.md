@@ -1,7 +1,7 @@
 # Specifikacija: US-10 – Najbolj prodajane pijače
 
 - **Issue:** #76
-- **Stanje:** v pregledu (pregled ob PR)
+- **Stanje:** potrjeno
 - **Vloga:** upravitelj
 
 ## Uporabniška zgodba

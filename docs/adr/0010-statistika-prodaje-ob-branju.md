@@ -1,5 +1,5 @@
 ---
-status: predlagano
+status: sprejeto
 date: 2026-12-16
 ---
 

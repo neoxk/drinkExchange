@@ -1,7 +1,7 @@
 # Načrt: US-10 – Najbolj prodajane pijače
 
 - **Specifikacija:** [spec.md](spec.md)
-- **Stanje:** v pregledu (pregled ob PR)
+- **Stanje:** pregledano
 
 ## Povzetek pristopa
 
