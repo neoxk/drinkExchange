@@ -14,7 +14,7 @@ Vsaka naloga je en commit. Po nalogi: lint + testi paketa, nato `- [x]`.
   - Skill: `nova-api-tocka`
   - Pokrije: SK-2, SK-3, SK-4, SK-5, SK-6, SK-7 (API), SK-8, SK-9
   - Končano, ko: `npm run lint && npm run typecheck && npm test` v `backend/` uspe.
-- [ ] **T3 – Stran »Najbolj prodajane« v Upravljanju**
+- [x] **T3 – Stran »Najbolj prodajane« v Upravljanju**
   - Datoteke: `frontend/src/lib/types.ts`, `frontend/src/pages/TopDrinksPage.tsx`, `frontend/src/App.tsx`,
     `frontend/src/pages/ManagerPage.tsx`
   - Skill: `nova-stran`
