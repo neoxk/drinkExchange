@@ -8,7 +8,7 @@ Vsaka naloga je en commit. Po nalogi: lint + testi paketa, nato `- [x]`.
   - Datoteke: `docs/adr/0010-…md`, `README.md` (kazalo ADR)
   - Skill: `pisanje-adr`
   - Končano, ko: ADR ima vsaj dve možnosti in posledice, vrstica v kazalu.
-- [ ] **T2 – Servis in končna točka `GET /api/stats/top-drinks` s testi**
+- [x] **T2 – Servis in končna točka `GET /api/stats/top-drinks` s testi**
   - Datoteke: `backend/src/services/stats.ts`, `backend/src/routes/stats.ts`, `backend/src/app.ts`,
     `backend/test/stats.test.ts`
   - Skill: `nova-api-tocka`
