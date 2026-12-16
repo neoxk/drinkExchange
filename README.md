@@ -71,6 +71,39 @@ npm run typecheck
 cd ../frontend && npm run lint && npm run build
 ```
 
+Isto zaporedje ob vsakem pull requestu v `main` in pushu na `main` požene cevovod [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (backend s PostgreSQL servisom, frontend lint in build).
+
+## Agentno programiranje
+
+Projekt je pripravljen za delo s kodirnim agentom **[Claude Code](https://docs.claude.com/en/docs/claude-code/overview)** (Anthropic). Agent v repozitoriju najde navodila, kontekst, ponovljive postopke, povratne informacije (lint, testi, hooki) in dostop do GitHuba ter brskalnika prek MCP.
+
+### Zagon
+
+```bash
+npm install -g @anthropic-ai/claude-code     # enkratna namestitev
+export GITHUB_PERSONAL_ACCESS_TOKEN=...      # za MCP github (fine-grained token, dostop do tega repozitorija)
+docker compose up -d                         # baza za teste
+cd /pot/do/drinkExchange && claude
+```
+
+Ob prvem zagonu Claude Code vpraša za odobritev MCP strežnikov iz `.mcp.json` (stanje preveriš z `claude mcp list` ali `/mcp`). Za razvoj nove funkcionalnosti agentu reci npr. *»Naredi US-11 po specifikacijskem toku«* – skill `specifikacija` ga vodi skozi `spec.md` → `plan.md` → `tasks.md` → implementacijo, po vsaki fazi pa počaka na tvoj pregled.
+
+### Datoteke za agenta
+
+| Datoteka | Namen |
+|---|---|
+| [`AGENTS.md`](AGENTS.md) | Glavna navodila: ukazi, struktura, kdaj brati dokumentacijo, konvencije, obvezno preverjanje pred oddajo, omejitve in varnost |
+| [`CLAUDE.md`](CLAUDE.md) | Za Claude Code samo uvozi `AGENTS.md` (`@AGENTS.md`) |
+| [`.claude/settings.json`](.claude/settings.json) | Dovoljenja: `allow` (lint, testi, build, branje gita), `ask` (push, PR, migracije, CI, okolje), `deny` (`.env`, ključi, `rm -rf`, `git push --force` …) in hooki |
+| [`.claude/hooks/varovalka.mjs`](.claude/hooks/varovalka.mjs) | `PreToolUse`: zavrne nevarne ukaze in dostop do skrivnosti, tudi ko pravila `deny` ne ujamejo ukaza |
+| [`.claude/hooks/lint-po-urejanju.mjs`](.claude/hooks/lint-po-urejanju.mjs) | `PostToolUse`: po vsakem urejanju `.ts/.tsx` požene `eslint --fix` in agentu vrne preostale napake |
+| [`.claude/skills/specifikacija/`](.claude/skills/specifikacija/SKILL.md) | Specifikacijski tok s predlogami `spec.md`, `plan.md`, `tasks.md` |
+| [`.claude/skills/nova-api-tocka/`](.claude/skills/nova-api-tocka/SKILL.md) | Route + servis + integracijski testi, s predlogo testa |
+| [`.claude/skills/nova-stran/`](.claude/skills/nova-stran/SKILL.md) | Nova React stran ali zavihek, ročno preverjanje s Playwright |
+| [`.claude/skills/pisanje-adr/`](.claude/skills/pisanje-adr/SKILL.md) | ADR po predlogi MADR, skripta za naslednjo številko |
+| [`.mcp.json`](.mcp.json) | MCP strežnika **github** (issueji, PR, checki; token iz `GITHUB_PERSONAL_ACCESS_TOKEN`) in **playwright** (brskalnik za ročno preverjanje UI) |
+| [`docs/specs/`](docs/specs/) | Specifikacije funkcionalnosti, razvitih z agentom (`NNN-ime/spec.md`, `plan.md`, `tasks.md`) |
+
 ## Dokumentacija
 
 - [01 – Zasnova rešitve](docs/01-zasnova-resitve.md)
